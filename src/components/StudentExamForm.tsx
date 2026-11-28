@@ -1023,6 +1023,30 @@ export const StudentExamForm: React.FC<StudentExamFormProps> = ({
       return;
     }
 
+    // Warn before submitting with speaking / oral-translation items that have no
+    // recording; otherwise the teacher receives the work with silently empty audio.
+    // Skipped for the timed auto-submit, which must go through without a prompt.
+    if (!timedSubmitTriggeredRef.current) {
+      const missingAudioCount =
+        currentExam.speakingQuestions.filter((q) => !audioRecords[q.id]).length +
+        (currentExam.translationQuestions || []).filter(
+          (q) =>
+            (q.translationType === 'vi_to_zh_audio' || q.translationType === 'zh_to_vi_audio') &&
+            !audioRecords[q.id]
+        ).length;
+      if (
+        missingAudioCount > 0 &&
+        !window.confirm(
+          `Em còn ${missingAudioCount} câu nói / dịch nói CHƯA CÓ GHI ÂM.\n\n` +
+            'Nếu nộp bây giờ, cô sẽ không nghe được phần nói của em. ' +
+            'Lưu ý: tải lại trang sẽ làm mất các bản ghi âm đã thu.\n\n' +
+            'Bấm "Huỷ" để quay lại ghi âm, hoặc "OK" để vẫn nộp bài.'
+        )
+      ) {
+        return;
+      }
+    }
+
     setIsSubmitting(true);
 
     try {

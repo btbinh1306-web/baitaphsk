@@ -325,7 +325,7 @@ export const saveLocalSubmission = (sub: SubmissionData, syncServer = true, repl
 export const deleteSubmissionsInGas = async (
   ids: string[],
   pass: string
-): Promise<{ ok: boolean; error?: string }> => {
+): Promise<{ ok: boolean; error?: string; sheetDeleted?: boolean }> => {
   const normalizedIds = Array.from(new Set(ids.map(String).map((id) => id.trim()).filter(Boolean)));
   if (normalizedIds.length === 0) return { ok: false, error: 'Không có mã bài nộp để xoá' };
 
@@ -337,7 +337,9 @@ export const deleteSubmissionsInGas = async (
   // Keep the shared server tombstone authoritative even when an older GAS
   // deployment cannot delete its Sheet row yet. This prevents stale rows from
   // being restored by another device while the Apps Script is being updated.
-  await deleteGasSubmissions(normalizedIds, pass);
+  // null = the deployed Apps Script has no delete action (old version), false = it failed.
+  // Either way the Sheet row survives and can reappear when the server tombstone is lost.
+  const sheetDeleted = (await deleteGasSubmissions(normalizedIds, pass)) === true;
 
   const serverDeleted = await deleteServerSubmissions(normalizedIds);
   if (!serverDeleted) {
@@ -350,7 +352,7 @@ export const deleteSubmissionsInGas = async (
     getLocalSubmissions().filter((sub) => !idSet.has(String(sub.id).trim().toLowerCase()))
   );
   deleteHandwritingSubmissions(normalizedIds);
-  return { ok: true };
+  return { ok: true, sheetDeleted };
 };
 
 /**

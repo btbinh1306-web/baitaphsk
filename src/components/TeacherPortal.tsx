@@ -1065,7 +1065,12 @@ export const TeacherPortal: React.FC<TeacherPortalProps> = ({
     if (result.ok) {
       setSubmissions((current) => current.filter((item) => !idsToDelete.includes(item.id)));
       setSelectedSub((current) => (current?.id === sub.id ? null : current));
-      setDeleteNotice(`Đã xoá bài ${sub.status === 'Đã chấm' ? 'đã chấm' : 'chưa chấm'} của ${sub.name || 'học sinh'}.`);
+      const baseNotice = `Đã xoá bài ${sub.status === 'Đã chấm' ? 'đã chấm' : 'chưa chấm'} của ${sub.name || 'học sinh'}.`;
+      setDeleteNotice(
+        result.sheetDeleted
+          ? baseNotice
+          : `${baseNotice} Lưu ý: Apps Script đang chạy chưa hỗ trợ xoá dòng trong Google Sheet, nên bài có thể hiện lại sau khi tải lại trang. Hãy cập nhật Apps Script (google-apps-script/Code.gs) lên bản mới để xoá hẳn.`
+      );
     } else {
       alert(result.error || 'Không thể xoá bài nộp.');
     }
