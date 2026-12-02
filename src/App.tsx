@@ -105,9 +105,22 @@ export default function App() {
   useEffect(() => {
     if (activeTab !== 'STUDENT') return;
 
+    // Every open student page hits Apps Script here, and each read scans the
+    // whole lesson folder. Polling too often made submissions fail while the
+    // script was busy, so refresh at most every few minutes and only when the
+    // page is visible.
+    const MIN_REFRESH_GAP_MS = 2 * 60_000;
     let cancelled = false;
+    let lastRefreshAt = 0;
+    let refreshing = false;
     const refreshExamCatalog = async () => {
-      const serverExams = await fetchServerCustomExams();
+      if (refreshing || document.visibilityState === 'hidden') return;
+      if (lastRefreshAt && Date.now() - lastRefreshAt < MIN_REFRESH_GAP_MS) return;
+      refreshing = true;
+      lastRefreshAt = Date.now();
+      const serverExams = await fetchServerCustomExams().finally(() => {
+        refreshing = false;
+      });
       if (cancelled || serverExams === null) return;
 
       const refreshedExams = serverExams.map((exam) => sanitizeExamSections(exam));
@@ -121,7 +134,7 @@ export default function App() {
 
     void refreshExamCatalog();
     window.addEventListener('focus', refreshExamCatalog);
-    const refreshTimer = window.setInterval(refreshExamCatalog, 30_000);
+    const refreshTimer = window.setInterval(refreshExamCatalog, 5 * 60_000);
 
     return () => {
       cancelled = true;
