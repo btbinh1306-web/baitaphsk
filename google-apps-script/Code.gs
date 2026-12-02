@@ -131,9 +131,12 @@ function driveFileId_(value) {
   return match ? (match[1] || match[2]) : '';
 }
 
-function resolveDriveMediaUrl_(value) {
+function resolveDriveMediaUrl_(value, skipLookup) {
   var fileId = driveFileId_(value);
   if (!fileId) return value;
+  // Listing every submission can hold thousands of audio links; one DriveApp call
+  // per link pushes the request past the proxy timeout, so the list skips it.
+  if (skipLookup) return downloadUrl_(fileId, '');
 
   var resourceKey = '';
   try {
@@ -144,19 +147,19 @@ function resolveDriveMediaUrl_(value) {
   return downloadUrl_(fileId, resourceKey);
 }
 
-function normalizeDriveLinks_(value) {
-  if (Array.isArray(value)) return value.map(normalizeDriveLinks_);
+function normalizeDriveLinks_(value, skipLookup) {
+  if (Array.isArray(value)) return value.map(function(item) { return normalizeDriveLinks_(item, skipLookup); });
   if (value && typeof value === 'object') {
     var copy = {};
     Object.keys(value).forEach(function(key) {
-      copy[key] = normalizeDriveLinks_(value[key]);
+      copy[key] = normalizeDriveLinks_(value[key], skipLookup);
     });
     return copy;
   }
   if (typeof value !== 'string') return value;
 
   return value.replace(/https?:\/\/(?:drive\.google\.com|drive\.usercontent\.google\.com)\/[^\s"'\\]+/g, function(url) {
-    return resolveDriveMediaUrl_(url);
+    return resolveDriveMediaUrl_(url, skipLookup);
   });
 }
 
@@ -259,7 +262,7 @@ function listExams_() {
     try {
       var exam = JSON.parse(file.getBlob().getDataAsString());
       if (exam && exam.id && deletedIds.indexOf(String(exam.id)) < 0) {
-        exams.push(normalizeDriveLinks_(exam));
+        exams.push(normalizeDriveLinks_(exam, true));
       }
     } catch (error) {
       // Ignore unrelated or malformed files in the lesson folder.
@@ -343,7 +346,7 @@ function listTeacherSubmissions_(pass) {
   var list = rows.map(function(row) {
     if (deletedIds.indexOf(String(row[0] || '').trim()) >= 0) return null;
     var item = {};
-    head.forEach(function(key, index) { item[key] = normalizeDriveLinks_(row[index]); });
+    head.forEach(function(key, index) { item[key] = normalizeDriveLinks_(row[index], true); });
     return item;
   }).filter(Boolean);
   return json_({ ok: true, rows: list });

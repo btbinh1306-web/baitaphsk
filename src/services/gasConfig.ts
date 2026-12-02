@@ -1,6 +1,7 @@
 export const DEFAULT_GAS_WEB_APP_URL =
-  'https://script.google.com/macros/s/AKfycbyn-1_NoanMZw6P4YZ7Mjz0GUbmQLiyMu02IoUifc-zogwu8_xhGEaqTQWoCi9NqO37/exec';
+  'https://script.google.com/macros/s/AKfycbyelmlfg396CVXneRvtjeYzN9VTwAg5znQRVn2Y-RFBUrTmWCE1JD60jLqefytQ2Ihv/exec';
 const LEGACY_GAS_WEB_APP_URLS = new Set([
+  'https://script.google.com/macros/s/AKfycbyn-1_NoanMZw6P4YZ7Mjz0GUbmQLiyMu02IoUifc-zogwu8_xhGEaqTQWoCi9NqO37/exec',
   'https://script.google.com/macros/s/AKfycbzxnRqH-ohgth045nhd-hogJ3JNrEsq2gDjw7TUgOQMh8WDiOVCknKLqDRW7nBUo1ap/exec',
   'https://script.google.com/macros/s/AKfycbzRfoyKBfq_s9FZAzCJyb7Fmoqdg2RT0o8op_gHtqowhDXhKIKvGr16XWo2WEa3FNnV/exec',
   'https://script.google.com/macros/s/AKfycbxSo6VoTPGaNaolINc5wPEiV-UJUjKJX9VOcOuBhNqu4V4T8EOw5pRZ2cjt8J8wLt68/exec',
