@@ -522,7 +522,7 @@ export const fetchTeacherSubmissions = async (
   let gasReadError = '';
   if (config.sheetUrl && config.sheetUrl.trim() !== '') {
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 220000);
+    const timeoutId = setTimeout(() => controller.abort(), 720000);
     try {
       const url = new URL(config.sheetUrl.trim());
       url.searchParams.append('mode', 'teacher');
@@ -532,6 +532,8 @@ export const fetchTeacherSubmissions = async (
       // start or a dropped connection). Give each attempt its own
       // generous timeout (the sheet can be slow), go through the proxy first,
       // then try Apps Script directly.
+      // Apps Script stops at 6 minutes, so each attempt waits slightly longer.
+      const ATTEMPT_TIMEOUT_MS = 6 * 60000;
       const proxiedUrl = getGasRequestUrl(url.toString());
       const attemptUrls = [proxiedUrl, url.toString()];
       let data: any = null;
@@ -540,7 +542,7 @@ export const fetchTeacherSubmissions = async (
         const attemptController = new AbortController();
         const abortAttempt = () => attemptController.abort();
         controller.signal.addEventListener('abort', abortAttempt);
-        const attemptTimer = setTimeout(abortAttempt, 105000);
+        const attemptTimer = setTimeout(abortAttempt, ATTEMPT_TIMEOUT_MS);
         try {
           const res = await fetch(attemptUrls[attempt], {
             method: 'GET',
@@ -558,7 +560,7 @@ export const fetchTeacherSubmissions = async (
           data = parsed;
         } catch (attemptError: any) {
           lastError = attemptError?.name === 'AbortError'
-            ? new Error(`quá 105 giây không phản hồi ở lần thử ${attempt + 1}/${attemptUrls.length}`)
+            ? new Error(`quá ${ATTEMPT_TIMEOUT_MS / 60000} phút không phản hồi ở lần thử ${attempt + 1}/${attemptUrls.length}`)
             : attemptError;
           if (controller.signal.aborted) throw lastError;
           if (attempt < attemptUrls.length - 1) {

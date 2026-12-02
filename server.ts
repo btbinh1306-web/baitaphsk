@@ -100,7 +100,9 @@ async function proxyGoogleAppsScript(req: express.Request, res: express.Response
   try {
     const send = () => fetch(target, {
       method: req.method,
-      signal: AbortSignal.timeout(50000),
+      // A busy Sheet can take minutes to list every submission; Apps Script
+      // itself stops at 6 minutes, so wait almost that long instead of failing.
+      signal: AbortSignal.timeout(req.method === 'GET' ? 330000 : 120000),
       headers: req.method === 'POST'
         ? { 'Content-Type': 'text/plain;charset=utf-8' }
         : undefined,

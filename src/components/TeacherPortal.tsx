@@ -2562,6 +2562,9 @@ export const TeacherPortal: React.FC<TeacherPortalProps> = ({
               <div className="p-12 text-center text-slate-500 text-sm space-y-2">
                 <div className="w-8 h-8 border-3 border-red-600 border-t-transparent rounded-full animate-spin mx-auto" />
                 <p>Đang tải danh sách bài nộp từ Google Sheet / Hệ thống...</p>
+                <p className="text-xs text-slate-400">
+                  Google Sheet có thể mất vài phút. Cô cứ để trang mở, đừng tải lại.
+                </p>
               </div>
             ) : filteredSubmissions.length === 0 ? (
               <div className="p-12 text-center text-slate-500 text-sm">
