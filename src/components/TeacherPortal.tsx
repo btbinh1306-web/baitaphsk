@@ -1,3 +1,4 @@
+import { fillAnswerMatches } from '../utils/fillAnswer';
 import React, { useEffect, useMemo, useState } from 'react';
 import { AnswerSnapshotItem, AudioRecordItem, SubmissionData, ExamLesson, VocabItem, Question, ReadingPassage } from '../types';
 import { SAMPLE_EXAMS } from '../data/sampleExams';
@@ -272,6 +273,9 @@ const matchesCurrentAnswer = (question: Question, userAnswer: unknown): boolean 
   const normalizedUserAnswer = normalizeAnswerForRegrade(userAnswer);
   const requiredText = normalizeAnswerForRegrade(question.answerContains);
   if (requiredText) return Boolean(normalizedUserAnswer && normalizedUserAnswer.includes(requiredText));
+  if (question.type === 'fill') {
+    return getCurrentAnswerCandidates(question).some((answer) => fillAnswerMatches(userAnswer, answer));
+  }
   return Boolean(normalizedUserAnswer) && getCurrentAnswerCandidates(question)
     .some((answer) => normalizeAnswerForRegrade(answer) === normalizedUserAnswer);
 };

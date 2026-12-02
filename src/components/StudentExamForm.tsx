@@ -3,6 +3,7 @@ import { SAMPLE_EXAMS } from '../data/sampleExams';
 import { AudioRecorder } from './AudioRecorder';
 import { AnswerSnapshotItem, AudioRecordItem, ExamLesson, Question } from '../types';
 import { submitToGas } from '../services/gasService';
+import { fillAnswerMatches } from '../utils/fillAnswer';
 import { speakText } from '../utils/tts';
 import { getDriveAudioPlayerUrl, getDriveMediaPlayerUrl } from '../utils/audioUtils';
 import { sanitizeExamSections } from '../utils/lessonParser';
@@ -1162,7 +1163,7 @@ export const StudentExamForm: React.FC<StudentExamFormProps> = ({
             .split('|')
             .map((s) => s.trim().replace(/\s+/g, ''))
             .filter(Boolean);
-          const isCorrect = Boolean(userAns) && validOptions.includes(userAns);
+          const isCorrect = fillAnswerMatches(userAns, q.acceptableAnswers);
           addAnswerSnapshot({
             id: q.id,
             section: 'Điền từ',
@@ -1175,11 +1176,7 @@ export const StudentExamForm: React.FC<StudentExamFormProps> = ({
           if (!userAns) {
             notDoneCount++;
           } else {
-            const validOptions = (q.acceptableAnswers || '')
-              .split('|')
-              .map((s) => s.trim().replace(/\s+/g, ''));
-
-            if (validOptions.includes(userAns)) {
+            if (isCorrect) {
               correctCount++;
             } else {
               wrongCount++;

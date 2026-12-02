@@ -1,3 +1,4 @@
+import { fillAnswerMatches } from '../utils/fillAnswer';
 import React, { useState, useEffect } from 'react';
 import { AnswerSnapshotItem, AudioRecordItem, ExamLesson, Question, SubmissionData } from '../types';
 import { fetchResultById, cleanImageTagsFromText, getLocalSubmissions } from '../services/gasService';
@@ -120,11 +121,17 @@ const answersMatchForRegrade = (left: unknown, right: unknown): boolean => {
   return Boolean(normalizedLeft && normalizedRight && normalizedLeft === normalizedRight);
 };
 
-const answerMatchesAccepted = (answer: unknown, acceptedAnswers: unknown, answerContains?: unknown): boolean => {
+const answerMatchesAccepted = (
+  answer: unknown,
+  acceptedAnswers: unknown,
+  answerContains?: unknown,
+  isFill = false
+): boolean => {
   const normalizedAnswer = normalizeAnswerForRegrade(answer);
   if (!normalizedAnswer) return false;
   const requiredText = normalizeAnswerForRegrade(answerContains);
   if (requiredText) return normalizedAnswer.includes(requiredText);
+  if (isFill) return fillAnswerMatches(answer, acceptedAnswers);
   return safeText(acceptedAnswers)
     .split('|')
     .map(normalizeAnswerForRegrade)
@@ -784,7 +791,7 @@ export const ResultLookup: React.FC<ResultLookupProps> = ({
           correctAnswer,
           status: !userAnswer
             ? 'unanswered'
-            : (answerMatchesAccepted(userAnswer, acceptedAnswers, answerContains) ? 'correct' : 'wrong')
+            : (answerMatchesAccepted(userAnswer, acceptedAnswers, answerContains, sourceQuestion?.question.type === 'fill') ? 'correct' : 'wrong')
         };
       }
 
@@ -804,7 +811,7 @@ export const ResultLookup: React.FC<ResultLookupProps> = ({
       correctAnswer,
       teacherReviewRequired,
       status: legacyWrong
-        ? (answerMatchesAccepted(legacyUserAnswer, acceptedAnswers, answerContains) ? 'correct' : 'wrong')
+        ? (answerMatchesAccepted(legacyUserAnswer, acceptedAnswers, answerContains, sourceQuestion?.question.type === 'fill') ? 'correct' : 'wrong')
         : (media.subjectiveKind || teacherReviewRequired
           ? 'manual'
           : !resultExam
