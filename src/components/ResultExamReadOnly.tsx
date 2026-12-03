@@ -409,8 +409,8 @@ export const ResultExamReadOnly: React.FC<ResultExamReadOnlyProps> = ({ sections
                             : 'Nhận xét của Giáo viên cho câu này:'}
                         </span>
                         <p className={item.audioResponse || item.subjectiveKind === 'speaking'
-                          ? 'border-l-2 border-indigo-400 pl-4 font-semibold italic'
-                          : 'border-l-2 border-amber-400 pl-4 font-semibold italic'}>
+                          ? 'whitespace-pre-wrap border-l-2 border-indigo-400 pl-4 font-semibold italic'
+                          : 'whitespace-pre-wrap border-l-2 border-amber-400 pl-4 font-semibold italic'}>
                           "{item.teacherComment}"
                         </p>
                       </div>

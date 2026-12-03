@@ -1,3 +1,4 @@
+import { decodeCommentLineBreaks } from '../utils/teacherCommentText';
 import { fillAnswerMatches } from '../utils/fillAnswer';
 import React, { useState, useEffect } from 'react';
 import { AnswerSnapshotItem, AudioRecordItem, ExamLesson, Question, SubmissionData } from '../types';
@@ -418,14 +419,14 @@ export const ResultLookup: React.FC<ResultLookupProps> = ({
         const num = parseInt(match[2], 10) - 1; // 0-based index
         const text = match[3] ? match[3].trim() : '';
         if (text) {
-          itemComments[`${type}_${num}`] = text;
+          itemComments[`${type}_${num}`] = decodeCommentLineBreaks(text);
         }
         return;
       }
 
       const stableMatch = trimmed.match(/^\[([^\]:]+)\]:\s*(.*)$/u);
       if (stableMatch && stableMatch[2].trim()) {
-        itemComments[stableMatch[1].trim()] = stableMatch[2].trim();
+        itemComments[stableMatch[1].trim()] = decodeCommentLineBreaks(stableMatch[2].trim());
       }
     });
 
@@ -1660,7 +1661,7 @@ export const ResultLookup: React.FC<ResultLookupProps> = ({
                                   <Sparkles className="w-3.5 h-3.5 text-amber-600" />
                                   Nhận xét riêng:
                                 </span>
-                                <p className="font-semibold italic text-amber-900 pl-3">
+                                <p className="whitespace-pre-wrap font-semibold italic text-amber-900 pl-3">
                                   "{teacherItemComment}"
                                 </p>
                               </div>
@@ -1997,7 +1998,7 @@ export const ResultLookup: React.FC<ResultLookupProps> = ({
                                 <Sparkles className="w-3.5 h-3.5 text-amber-600" />
                                 Nhận xét của Giáo viên cho câu này:
                               </span>
-                              <p className="font-semibold italic text-amber-900 pl-4 border-l-2 border-amber-400">
+                              <p className="whitespace-pre-wrap font-semibold italic text-amber-900 pl-4 border-l-2 border-amber-400">
                                 "{teacherItemComment}"
                               </p>
                             </div>
@@ -2070,7 +2071,7 @@ export const ResultLookup: React.FC<ResultLookupProps> = ({
                           {teacherItemComment ? (
                             <div className="rounded-lg border-2 border-indigo-300 bg-indigo-100/80 p-3 text-xs text-indigo-950 space-y-1">
                               <span className="font-bold text-indigo-900">Nhận xét của Giáo viên cho bài ghi âm này:</span>
-                              <p className="border-l-2 border-indigo-400 pl-4 font-semibold italic">"{teacherItemComment}"</p>
+                              <p className="whitespace-pre-wrap border-l-2 border-indigo-400 pl-4 font-semibold italic">"{teacherItemComment}"</p>
                             </div>
                           ) : (
                             <div className="text-[11px] italic text-slate-400">(Chưa có nhận xét riêng cho câu này)</div>
@@ -2106,7 +2107,7 @@ export const ResultLookup: React.FC<ResultLookupProps> = ({
                         {item.teacherComment ? (
                           <div className="p-3 bg-indigo-100/80 border-2 border-indigo-300 rounded-lg text-xs text-indigo-950 space-y-1">
                             <span className="font-bold text-indigo-900">Nhận xét của Giáo viên cho bài ghi âm này:</span>
-                            <p className="font-semibold italic text-indigo-950 pl-4 border-l-2 border-indigo-400">"{item.teacherComment}"</p>
+                            <p className="whitespace-pre-wrap font-semibold italic text-indigo-950 pl-4 border-l-2 border-indigo-400">"{item.teacherComment}"</p>
                           </div>
                         ) : (
                           <div className="text-[11px] text-slate-400 italic">(Chưa có nhận xét riêng cho câu này)</div>
@@ -2181,7 +2182,7 @@ export const ResultLookup: React.FC<ResultLookupProps> = ({
                                 <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
                                 Nhận xét của Giáo viên cho bài ghi âm này:
                               </span>
-                              <p className="font-semibold italic text-indigo-950 pl-4 border-l-2 border-indigo-400">
+                              <p className="whitespace-pre-wrap font-semibold italic text-indigo-950 pl-4 border-l-2 border-indigo-400">
                                 "{teacherItemComment}"
                               </p>
                             </div>
@@ -2251,7 +2252,7 @@ export const ResultLookup: React.FC<ResultLookupProps> = ({
                                 <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
                                 Nhận xét của Giáo viên cho bài ghi âm này:
                               </span>
-                              <p className="font-semibold italic text-indigo-950 pl-4 border-l-2 border-indigo-400">
+                              <p className="whitespace-pre-wrap font-semibold italic text-indigo-950 pl-4 border-l-2 border-indigo-400">
                                 "{teacherItemComment}"
                               </p>
                             </div>

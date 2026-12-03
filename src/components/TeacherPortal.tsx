@@ -1,3 +1,4 @@
+import { decodeCommentLineBreaks, encodeCommentLineBreaks } from '../utils/teacherCommentText';
 import { fillAnswerMatches } from '../utils/fillAnswer';
 import React, { useEffect, useMemo, useState } from 'react';
 import { AnswerSnapshotItem, AudioRecordItem, SubmissionData, ExamLesson, VocabItem, Question, ReadingPassage } from '../types';
@@ -176,7 +177,7 @@ const parseTeacherItemMetadata = (value?: string): {
     }
 
     const commentMatch = trimmed.match(/^\[([^\]:]+)\]:\s*(.+)$/u);
-    if (commentMatch && commentMatch[2].trim()) comments[commentMatch[1].trim()] = commentMatch[2].trim();
+    if (commentMatch && commentMatch[2].trim()) comments[commentMatch[1].trim()] = decodeCommentLineBreaks(commentMatch[2].trim());
   });
   return { comments, statuses };
 };
@@ -1234,7 +1235,7 @@ export const TeacherPortal: React.FC<TeacherPortalProps> = ({
     setIsGrading(true);
 
     const itemFeedbackParts = Object.entries(itemComments)
-      .map(([key, val]) => [key, String(val || '').trim()] as [string, string])
+      .map(([key, val]) => [key, encodeCommentLineBreaks(String(val || ''))] as [string, string])
       .filter(([_, valStr]) => valStr.length > 0)
       .map(([key, valStr]) => {
         let label = key;
@@ -2288,12 +2289,12 @@ export const TeacherPortal: React.FC<TeacherPortalProps> = ({
           <label className="block text-xs font-semibold text-indigo-900">
             {isAudio ? '🎙️ Nhận xét của giáo viên cho bài ghi âm này:' : '💬 Nhận xét của giáo viên cho câu này:'}
           </label>
-          <input
-            type="text"
+          <textarea
+            rows={Math.min(8, Math.max(2, (itemComments[item.questionId] || '').split('\n').length))}
             value={itemComments[item.questionId] || ''}
             onChange={(event) => setItemComments((prev) => ({ ...prev, [item.questionId]: event.target.value }))}
-            placeholder="Nhập nhận xét riêng cho câu này..."
-            className="w-full rounded-lg border border-indigo-300 bg-indigo-50/50 px-3 py-1.5 text-xs text-slate-800 outline-none focus:ring-2 focus:ring-indigo-500"
+            placeholder="Nhập nhận xét riêng cho câu này... (Enter để xuống dòng)"
+            className="w-full resize-y rounded-lg border border-indigo-300 bg-indigo-50/50 px-3 py-1.5 text-xs leading-relaxed text-slate-800 outline-none focus:ring-2 focus:ring-indigo-500"
           />
         </div>
 
@@ -2328,12 +2329,12 @@ export const TeacherPortal: React.FC<TeacherPortalProps> = ({
         <label className="block text-xs font-semibold text-indigo-900">
           🎙️ Nhận xét của giáo viên cho bài ghi âm này:
         </label>
-        <input
-          type="text"
+        <textarea
+          rows={2}
           value={itemComments[`audio_${questionIndex}`] || ''}
           onChange={(event) => setItemComments((prev) => ({ ...prev, [`audio_${questionIndex}`]: event.target.value }))}
           placeholder="Nhập nhận xét riêng cho câu chưa làm..."
-          className="w-full px-3 py-1.5 border border-indigo-300 rounded-lg text-xs bg-indigo-50/50 text-slate-800 focus:ring-2 focus:ring-indigo-500 outline-none"
+          className="w-full resize-y px-3 py-1.5 border border-indigo-300 rounded-lg text-xs bg-indigo-50/50 text-slate-800 focus:ring-2 focus:ring-indigo-500 outline-none"
         />
       </div>
     </div>
@@ -4558,12 +4559,12 @@ export const TeacherPortal: React.FC<TeacherPortalProps> = ({
                           <label className="block text-xs font-semibold text-amber-900">
                             💬 Nhận xét của giáo viên cho câu tự luận này:
                           </label>
-                          <input
-                            type="text"
+                          <textarea
+                            rows={2}
                             value={itemComments[`essay_${idx}`] || ''}
                             onChange={(e) => setItemComments((prev) => ({ ...prev, [`essay_${idx}`]: e.target.value }))}
                             placeholder="Nhập nhận xét riêng cho câu tự luận này (ví dụ: dùng từ hay, đúng cấu trúc, chú ý lỗi chính tả...)..."
-                            className="w-full px-3 py-1.5 border border-amber-300 rounded-lg text-xs bg-amber-50/50 text-slate-800 focus:ring-2 focus:ring-amber-500 outline-none"
+                            className="w-full resize-y px-3 py-1.5 border border-amber-300 rounded-lg text-xs bg-amber-50/50 text-slate-800 focus:ring-2 focus:ring-amber-500 outline-none"
                           />
                         </div>
                       </div>
@@ -4631,12 +4632,12 @@ export const TeacherPortal: React.FC<TeacherPortalProps> = ({
                           <label className="block text-xs font-semibold text-indigo-900">
                             🎙️ Nhận xét của giáo viên cho bài ghi âm này:
                           </label>
-                          <input
-                            type="text"
+                          <textarea
+                            rows={2}
                             value={itemComments[`audio_${recordIndex}`] || ''}
                             onChange={(e) => setItemComments((prev) => ({ ...prev, [`audio_${recordIndex}`]: e.target.value }))}
                             placeholder="Nhập nhận xét riêng cho bài ghi âm này (ví dụ: phát âm chuẩn, chú ý thanh 3/thanh 4...)..."
-                            className="w-full px-3 py-1.5 border border-indigo-300 rounded-lg text-xs bg-indigo-50/50 text-slate-800 focus:ring-2 focus:ring-indigo-500 outline-none"
+                            className="w-full resize-y px-3 py-1.5 border border-indigo-300 rounded-lg text-xs bg-indigo-50/50 text-slate-800 focus:ring-2 focus:ring-indigo-500 outline-none"
                           />
                         </div>
 
@@ -4711,12 +4712,12 @@ export const TeacherPortal: React.FC<TeacherPortalProps> = ({
                           <label className="block text-xs font-semibold text-indigo-900">
                             🎙️ Nhận xét của giáo viên cho bài ghi âm này:
                           </label>
-                          <input
-                            type="text"
+                          <textarea
+                            rows={2}
                             value={itemComments[`audio_${idx}`] || ''}
                             onChange={(e) => setItemComments((prev) => ({ ...prev, [`audio_${idx}`]: e.target.value }))}
                             placeholder="Nhập nhận xét riêng cho bài ghi âm này..."
-                            className="w-full px-3 py-1.5 border border-indigo-300 rounded-lg text-xs bg-indigo-50/50 text-slate-800 focus:ring-2 focus:ring-indigo-500 outline-none"
+                            className="w-full resize-y px-3 py-1.5 border border-indigo-300 rounded-lg text-xs bg-indigo-50/50 text-slate-800 focus:ring-2 focus:ring-indigo-500 outline-none"
                           />
                         </div>
 
