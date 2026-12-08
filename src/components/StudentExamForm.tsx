@@ -1163,7 +1163,7 @@ export const StudentExamForm: React.FC<StudentExamFormProps> = ({
             .split('|')
             .map((s) => s.trim().replace(/\s+/g, ''))
             .filter(Boolean);
-          const isCorrect = fillAnswerMatches(userAns, q.acceptableAnswers);
+          const isCorrect = fillAnswerMatches(userAns, q.acceptableAnswers, q.prompt);
           addAnswerSnapshot({
             id: q.id,
             section: 'Điền từ',

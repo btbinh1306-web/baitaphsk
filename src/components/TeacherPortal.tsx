@@ -275,7 +275,7 @@ const matchesCurrentAnswer = (question: Question, userAnswer: unknown): boolean 
   const requiredText = normalizeAnswerForRegrade(question.answerContains);
   if (requiredText) return Boolean(normalizedUserAnswer && normalizedUserAnswer.includes(requiredText));
   if (question.type === 'fill') {
-    return getCurrentAnswerCandidates(question).some((answer) => fillAnswerMatches(userAnswer, answer));
+    return getCurrentAnswerCandidates(question).some((answer) => fillAnswerMatches(userAnswer, answer, question.prompt));
   }
   return Boolean(normalizedUserAnswer) && getCurrentAnswerCandidates(question)
     .some((answer) => normalizeAnswerForRegrade(answer) === normalizedUserAnswer);

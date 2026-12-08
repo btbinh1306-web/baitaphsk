@@ -126,13 +126,13 @@ const answerMatchesAccepted = (
   answer: unknown,
   acceptedAnswers: unknown,
   answerContains?: unknown,
-  isFill = false
+  fillPrompt?: string
 ): boolean => {
   const normalizedAnswer = normalizeAnswerForRegrade(answer);
   if (!normalizedAnswer) return false;
   const requiredText = normalizeAnswerForRegrade(answerContains);
   if (requiredText) return normalizedAnswer.includes(requiredText);
-  if (isFill) return fillAnswerMatches(answer, acceptedAnswers);
+  if (fillPrompt !== undefined) return fillAnswerMatches(answer, acceptedAnswers, fillPrompt);
   return safeText(acceptedAnswers)
     .split('|')
     .map(normalizeAnswerForRegrade)
@@ -792,7 +792,7 @@ export const ResultLookup: React.FC<ResultLookupProps> = ({
           correctAnswer,
           status: !userAnswer
             ? 'unanswered'
-            : (answerMatchesAccepted(userAnswer, acceptedAnswers, answerContains, sourceQuestion?.question.type === 'fill') ? 'correct' : 'wrong')
+            : (answerMatchesAccepted(userAnswer, acceptedAnswers, answerContains, sourceQuestion?.question.type === 'fill' ? sourceQuestion.question.prompt : undefined) ? 'correct' : 'wrong')
         };
       }
 
@@ -812,7 +812,7 @@ export const ResultLookup: React.FC<ResultLookupProps> = ({
       correctAnswer,
       teacherReviewRequired,
       status: legacyWrong
-        ? (answerMatchesAccepted(legacyUserAnswer, acceptedAnswers, answerContains, sourceQuestion?.question.type === 'fill') ? 'correct' : 'wrong')
+        ? (answerMatchesAccepted(legacyUserAnswer, acceptedAnswers, answerContains, sourceQuestion?.question.type === 'fill' ? sourceQuestion.question.prompt : undefined) ? 'correct' : 'wrong')
         : (media.subjectiveKind || teacherReviewRequired
           ? 'manual'
           : !resultExam
