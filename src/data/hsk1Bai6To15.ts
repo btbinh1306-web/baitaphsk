@@ -856,7 +856,7 @@ const b15Fill = [
 ];
 const b15Arrange = [
   arrangeQuestion('hsk1_b15_arrange_01', 'Sắp xếp câu có 也/还:', ['我', '喜欢', '喝茶', '还', '喜欢', '吃中国菜', '。'], '我喜欢喝茶，还喜欢吃中国菜。|我喜欢喝茶还喜欢吃中国菜。'),
-  arrangeQuestion('hsk1_b15_arrange_02', 'Sắp xếp câu hỏi thời lượng:', ['你', '在', '这里', '住', '多长时间', '了', '？'], '你在这里住多长时间了？|你在这里住多长时间了')
+  arrangeQuestion('hsk1_b15_arrange_02', 'Sắp xếp câu hỏi thời lượng:', ['你', '在', '这里', '住', '多长时间', '了', '？'], '你在这里住多长时间了？|你在这里住多长时间了|你在这里住多长时间了?|你在这里住了多长时间？|你在这里住了多长时间|你在这里住了多长时间?')
 ];
 const b15Reading = [readingPassage(
   'hsk1_b15_reading',
@@ -874,7 +874,7 @@ const b15Listening = [
   listeningQuestion('hsk1_b15_listen_02', 'Nghe và chọn phương tiện.', ['火车', '飞机', '出租车'], 1, '我们坐飞机去北京。'),
   listeningQuestion('hsk1_b15_listen_03', 'Nghe và chọn người được đón.', ['朋友', '老师', '弟弟'], 0, '我去机场接朋友。'),
   listeningQuestion('hsk1_b15_listen_04', 'Nghe và chọn ý nghĩa của 那.', ['Vậy thì', 'Cái nào', 'Cũng'], 0, '下雨了，那我们在家吧。'),
-  listeningFill('hsk1_b15_listen_05', 'Nghe và điền danh từ thời lượng.', '小时', '我们坐飞机要两个小时。')
+  { ...listeningFill('hsk1_b15_listen_05', 'Nghe và điền danh từ thời lượng.', '小时', '我们坐飞机要两个小时。'), acceptableAnswers: '小时|两个小时|两小时|2个小时' }
 ];
 const b15Essay = [
   essayQuestion('hsk1_b15_essay_01', 'Viết 2 câu nói em yêu ai và còn thích làm gì.', '我爱我的家人，还喜欢学习中文。'),
