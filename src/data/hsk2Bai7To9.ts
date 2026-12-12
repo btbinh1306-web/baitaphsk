@@ -352,10 +352,10 @@ const b8ReadingQuestions: Question[] = [
   mc('hsk2_b8_read_05', '哪个菜更好吃？', ['肉', '鱼', '一样'], 1),
   mc('hsk2_b8_read_06', '妻子觉得爱情片怎么样？', ['没有意思', '很有意思', '太长'], 1),
   fill('hsk2_b8_fill_01', '这是我从北京买的（　）。', '手表', b8WordBank, 'hsk2-b8-reading-fill', 'Bài 3 · 选词填空 (Chọn từ điền vào chỗ trống)'),
-  fill('hsk2_b8_fill_02', '坐在你（　）的人是谁？', '左边', b8WordBank, 'hsk2-b8-reading-fill', 'Bài 3 · 选词填空 (Chọn từ điền vào chỗ trống)'),
+  fill('hsk2_b8_fill_02', '坐在你（　）的人是谁？', '左边', b8WordBank, 'hsk2-b8-reading-fill', 'Bài 3 · 选词填空 (Chọn từ điền vào chỗ trống)', '右边'),
   fill('hsk2_b8_fill_03', '出门往（　）走就到学校了。', '左', b8WordBank, 'hsk2-b8-reading-fill', 'Bài 3 · 选词填空 (Chọn từ điền vào chỗ trống)'),
   fill('hsk2_b8_fill_04', '姐姐（　）妹妹高。', '比', b8WordBank, 'hsk2-b8-reading-fill', 'Bài 3 · 选词填空 (Chọn từ điền vào chỗ trống)'),
-  fill('hsk2_b8_fill_05', '床的（　）是桌子。', '右边', b8WordBank, 'hsk2-b8-reading-fill', 'Bài 3 · 选词填空 (Chọn từ điền vào chỗ trống)'),
+  fill('hsk2_b8_fill_05', '床的（　）是桌子。', '右边', b8WordBank, 'hsk2-b8-reading-fill', 'Bài 3 · 选词填空 (Chọn từ điền vào chỗ trống)', '左边'),
   fill('hsk2_b8_fill_06', '往左走还是往（　）走？', '右', b8WordBank, 'hsk2-b8-reading-fill', 'Bài 3 · 选词填空 (Chọn từ điền vào chỗ trống)'),
   fill('hsk2_b8_fill_07', '我们看（　）吧，我喜欢这样的电影。', '爱情片', b8WordBank, 'hsk2-b8-reading-fill', 'Bài 3 · 选词填空 (Chọn từ điền vào chỗ trống)'),
   fill('hsk2_b8_fill_08', '这本书很（　），我还想看。', '有意思', b8WordBank, 'hsk2-b8-reading-fill', 'Bài 3 · 选词填空 (Chọn từ điền vào chỗ trống)'),
@@ -369,7 +369,7 @@ const b8ReadingQuestions: Question[] = [
 ];
 const b8Arrange: Question[] = [
   arrange('hsk2_b8_arrange_01', ['右边的', '比', '好看', '我', '觉得', '左边的'], '我觉得左边的比右边的好看。', '我觉得右边的比左边的好看。'),
-  arrange('hsk2_b8_arrange_02', ['但是', '你', '记得', '虽然', '我', '忘了'], '虽然我忘了，但是你记得。'),
+  arrange('hsk2_b8_arrange_02', ['但是', '你', '记得', '虽然', '我', '忘了'], '虽然我忘了，但是你记得。', '虽然你忘了，但是我记得。'),
   arrange('hsk2_b8_arrange_03', ['冷', '昨天', '比', '今天'], '今天比昨天冷。', '昨天比今天冷。'),
   arrange('hsk2_b8_arrange_04', ['那个', '更', '有意思', '这个电影', '比'], '这个电影比那个更有意思。', '那个比这个电影更有意思。'),
   arrange('hsk2_b8_arrange_05', ['花', '了', '不少', '钱', '今天'], '今天花了不少钱。')
