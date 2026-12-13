@@ -14,6 +14,7 @@ import { HSK1_ENTRANCE_EXAM } from './hsk1EntranceTest';
 import { HSK1_AGGREGATE_BAI1_TO_5_EXAM } from './hsk1AggregateBai1To5';
 import { HSK234_MOCK_EXAMS } from './hsk234MockExams';
 import { HSK5_MOCK_EXAMS } from './hsk5MockExams';
+import { HSK5_KIEM_TRA_TU_VUNG_EXAM } from './hsk5TuVungKiemTra';
 import { HSK3_BAI1_AIRPORT_EXAM } from './hsk3Bai1Airport';
 import { HSK3_BAI2_FOOD_EXAM } from './hsk3Bai2Food';
 import { HSK3_BAI3_COMMUNITY_EXAM } from './hsk3Bai3Community';
@@ -224,6 +225,7 @@ const SAMPLE_EXAMS_WITH_LOCAL_AUDIO: ExamLesson[] = [
   HSK1_PDF_TRIAL_02_EXAM,
   ...HSK234_MOCK_EXAMS,
   ...HSK5_MOCK_EXAMS,
+  HSK5_KIEM_TRA_TU_VUNG_EXAM,
   HSK3_BAI1_AIRPORT_EXAM,
   HSK3_BAI2_FOOD_EXAM,
   HSK3_BAI3_COMMUNITY_EXAM,
