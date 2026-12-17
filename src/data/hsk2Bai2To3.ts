@@ -330,9 +330,9 @@ export const HSK2_BAI2_TO_3_EXAMS: ExamLesson[] = [
     arrangeQuestions: [
       arrange('hsk2_b2_arrange_01', ['还是', '打车', '我们', '去吧', '。'], '我们还是打车去吧。'),
       arrange('hsk2_b2_arrange_02', ['四万', '北京大学', '名', '多', '学生', '有'], '北京大学有四万多名学生。'),
-      arrange('hsk2_b2_arrange_03', ['卖', '他们', '电影票', '的', '很', '便宜'], '他们卖的电影票很便宜。'),
-      arrange('hsk2_b2_arrange_04', ['每天', '我', '上班', '坐', '公交车'], '我每天坐公交车上班。'),
-      arrange('hsk2_b2_arrange_05', ['离', '车站', '我家', '很', '远'], '车站离我家很远。')
+      arrange('hsk2_b2_arrange_03', ['卖', '他们', '电影票', '的', '很', '便宜'], '他们卖的电影票很便宜。|他们卖的电影票很便宜|他们卖电影票很便宜的。|他们卖电影票很便宜的'),
+      arrange('hsk2_b2_arrange_04', ['每天', '我', '上班', '坐', '公交车'], '我每天坐公交车上班。|我每天坐公交车上班|每天我坐公交车上班。|每天我坐公交车上班'),
+      arrange('hsk2_b2_arrange_05', ['离', '车站', '我家', '很', '远'], '车站离我家很远。|车站离我家很远|我家离车站很远。|我家离车站很远')
     ],
     readingPassages: bai2Reading,
     listeningQuestions: bai2Listening,
