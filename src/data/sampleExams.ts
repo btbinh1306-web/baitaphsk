@@ -24,6 +24,7 @@ import { HSK6_MOCK_EXAMS } from './hsk6MockExams';
 import { HSK6_KAOJUAN_07_READING_EXAM } from './hsk6Kaojuan07Reading';
 import { HSK6_KAOJUAN_07_WRITING_EXAM } from './hsk6Kaojuan07Writing';
 import { HSK6_MONI_YANGJUAN_01_EXAMS } from './hsk6MoniYangjuan01';
+import { HSK6_SHIZHAN_02_READING_EXAM } from './hsk6Shizhan02Reading';
 import { HSK6_DE1_CISU_FILE1_EXAM } from './hsk6De1CisuFile1';
 import { HSK6_DE1_CISU_FILE2_EXAM } from './hsk6De1CisuFile2';
 import { HSK6_DE1_TU_VUNG_EXAMS } from './hsk6De1TuVung';
@@ -240,6 +241,7 @@ const SAMPLE_EXAMS_WITH_LOCAL_AUDIO: ExamLesson[] = [
   HSK6_KAOJUAN_07_READING_EXAM,
   HSK6_KAOJUAN_07_WRITING_EXAM,
   ...HSK6_MONI_YANGJUAN_01_EXAMS,
+  HSK6_SHIZHAN_02_READING_EXAM,
   PINYIN_PRACTICE_EXAM,
   {
     id: 'hsk1-b1-ai-xiaoyu',
